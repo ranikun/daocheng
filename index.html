@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>道城 · 巨钟与显示屏 — 十日终焉</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="stage" id="stage" aria-label="道城正南广场线稿交互场景">
+    <!-- 纯白背景 + 纯矢量线条场景（无贴图、无地面裂缝） -->
+    <svg
+      id="scene"
+      class="scene-svg"
+      viewBox="0 0 1600 900"
+      preserveAspectRatio="xMidYMid meet"
+      role="img"
+      aria-labelledby="scene-title scene-desc"
+    >
+      <title id="scene-title">道城正南广场：第八十七号巨钟与显示屏</title>
+      <desc id="scene-desc">
+        纯白背景上的黑白线条建筑场景。中央为两根巨型金属柱夹持的集装箱大小电子显示屏，其上方悬空吊挂一口寺庙大铜钟，二者互不接触；四周分布着便利店、围棋社、乡间旅馆、学校、监狱、居民楼天台、写字楼、农场与高速公路收费口。点击巨钟可随机抽取回响并播放对应钟声。
+      </desc>
+
+      <defs>
+        <!-- 屏幕内部裁剪 -->
+        <clipPath id="screen-inner-clip">
+          <rect x="636" y="450" width="328" height="166" rx="1" />
+        </clipPath>
+        <!-- 太阳内部裁剪（蔓延的丝丝黑线） -->
+        <clipPath id="sun-clip">
+          <circle cx="1165" cy="166" r="66" />
+        </clipPath>
+        <!-- 极淡的屏幕点阵底纹 -->
+        <pattern id="screen-grid" width="8" height="8" patternUnits="userSpaceOnUse">
+          <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#ececec" stroke-width="0.65" />
+        </pattern>
+        <!-- 极细金属斜线阴影纹理（纯线条，无色块） -->
+        <pattern id="hatch-45" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="7" stroke="#c8c8c8" stroke-width="0.7" />
+        </pattern>
+        <pattern id="hatch-dense" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+          <line x1="0" y1="0" x2="0" y2="5" stroke="#a6a6a6" stroke-width="0.65" />
+        </pattern>
+        <!-- 水平细扫描线 -->
+        <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="2" x2="4" y2="2" stroke="#e4e4e4" stroke-width="0.6" />
+        </pattern>
+      </defs>
+
+      <!-- 1. 远景天际线与无边缘地平线（极细浅灰墨线） -->
+      <g id="layer-horizon" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 延伸至画幅外无限远的地平基准线 -->
+        <line x1="-600" y1="654" x2="2200" y2="654" stroke="#b0b0b0" stroke-width="1" />
+
+        <!-- 带丝丝黑线的太阳（原著：无云无星，外圈丝丝黑线向内蔓延） -->
+        <g id="sun-group">
+          <circle cx="1165" cy="166" r="82" stroke="#e4e4e4" stroke-width="0.7" stroke-dasharray="3 6" />
+          <circle cx="1165" cy="166" r="72" stroke="#c2c2c2" stroke-width="0.8" />
+          <circle cx="1165" cy="166" r="66" fill="#c4a574" stroke="#2c2c2c" stroke-width="1.35" />
+          <g id="sun-veins" clip-path="url(#sun-clip)"></g>
+        </g>
+
+        <!-- 远景左侧：高耸写字楼群（保留中央巨钟周围大片留白） -->
+        <g stroke="#ababab" stroke-width="0.95">
+          <!-- 远楼1 -->
+          <path d="M 278 654 L 278 366 L 348 366 L 348 654" fill="#ffffff" />
+          <path d="M 294 366 L 294 344 L 332 344 L 332 366" fill="#ffffff" />
+          <line x1="313" y1="344" x2="313" y2="306" />
+          <!-- 远楼2 -->
+          <path d="M 358 654 L 358 416 L 422 416 L 422 654" fill="#ffffff" />
+          <path d="M 372 416 L 372 400 L 408 400 L 408 416" fill="#ffffff" />
+          <!-- 远楼3 -->
+          <path d="M 432 654 L 432 458 L 496 458 L 496 654" fill="#ffffff" />
+          <!-- 远楼4（极淡远景） -->
+          <path d="M 190 654 L 190 434 L 258 434 L 258 654" fill="#ffffff" stroke="#c6c6c6" />
+          <path d="M 508 654 L 508 538 L 548 538 L 548 654" fill="#ffffff" stroke="#d0d0d0" />
+        </g>
+
+        <!-- 远景极左：农场筒仓与斜顶谷仓（原著第786章：农场） -->
+        <g stroke="#a8a8a8" stroke-width="0.95" fill="#ffffff">
+          <path d="M -88 654 L -88 574 L -50 538 L -12 574 L -12 654" />
+          <path d="M -70 654 L -70 606 L -30 606 L -30 654" />
+          <path d="M -52 576 L -52 560" />
+          <line x1="-70" y1="606" x2="-30" y2="654" stroke-width="0.7" />
+          <line x1="-30" y1="606" x2="-70" y2="654" stroke-width="0.7" />
+          <!-- 筒仓 -->
+          <path d="M -4 654 L -4 548 Q 16 524 36 548 L 36 654" />
+          <path d="M -4 548 Q 16 555 36 548" fill="none" stroke-width="0.7" />
+          <line x1="-4" y1="578" x2="36" y2="578" stroke-width="0.65" />
+          <line x1="-4" y1="608" x2="36" y2="608" stroke-width="0.65" />
+          <!-- 远处风车轮廓 -->
+          <path d="M 48 654 L 58 594 L 68 654" fill="none" />
+          <circle cx="58" cy="591" r="3" fill="#ffffff" />
+          <path d="M 58 591 L 48 567 M 58 591 L 80 582 M 58 591 L 68 614 M 58 591 L 36 600" stroke-width="0.75" />
+        </g>
+
+        <!-- 远景右侧：高耸写字楼与无边缘城郭 -->
+        <g stroke="#ababab" stroke-width="0.95">
+          <path d="M 1112 654 L 1112 436 L 1172 436 L 1172 654" fill="#ffffff" />
+          <path d="M 1184 654 L 1184 374 L 1252 374 L 1252 654" fill="#ffffff" />
+          <path d="M 1198 374 L 1198 348 L 1238 348 L 1238 374" fill="#ffffff" />
+          <line x1="1218" y1="348" x2="1218" y2="302" />
+          <path d="M 1262 654 L 1262 490 L 1316 490 L 1316 654" fill="#ffffff" stroke="#c8c8c8" />
+          <path d="M 1068 654 L 1068 524 L 1102 524 L 1102 654" fill="#ffffff" stroke="#cecece" />
+          <path d="M 1558 654 L 1558 468 L 1624 468 L 1624 654" fill="#ffffff" stroke="#c6c6c6" />
+          <path d="M 1636 654 L 1636 520 L 1702 520 L 1702 654" fill="#ffffff" stroke="#d0d0d0" />
+        </g>
+
+        <!-- 远景最右：高速公路收费口与绵延高架（原著第90章：无边缘之城） -->
+        <g id="highway-tollgate" stroke="#989898" stroke-width="0.9" fill="#ffffff">
+          <!-- 高架道路延伸线 -->
+          <path d="M 1496 654 L 1660 582 L 2100 582" fill="none" stroke="#c2c2c2" stroke-width="0.85" />
+          <path d="M 1510 654 L 1670 590 L 2100 590" fill="none" stroke="#c2c2c2" stroke-width="0.7" />
+          <!-- 收费站顶棚与锈蚀指示牌（略高置于教学楼后方可见） -->
+          <polygon points="1450,516 1574,516 1568,502 1456,502" />
+          <line x1="1462" y1="516" x2="1462" y2="532" />
+          <line x1="1498" y1="516" x2="1498" y2="532" />
+          <line x1="1536" y1="516" x2="1536" y2="532" />
+          <line x1="1564" y1="516" x2="1564" y2="532" />
+          <!-- 顶棚上方模糊指示牌 -->
+          <rect x="1484" y="482" width="56" height="15" />
+          <line x1="1496" y1="497" x2="1496" y2="502" />
+          <line x1="1528" y1="497" x2="1528" y2="502" />
+          <line x1="1494" y1="489.5" x2="1530" y2="489.5" stroke-dasharray="4 3 6 2" stroke-width="0.8" />
+        </g>
+
+        <!-- 由 JS 补充远景写字楼窗格细线 -->
+        <g id="distant-windows" stroke="#c8c8c8" stroke-width="0.65"></g>
+      </g>
+
+      <!-- 2. 四通八达的中央广场与道路透视线（不含地面裂缝） -->
+      <g id="layer-plaza" fill="none" stroke-linecap="round">
+        <!-- 广场外围路缘石 -->
+        <path d="M -600 718 L 280 666 M 1320 666 L 2200 718" stroke="#8a8a8a" stroke-width="1.1" />
+        <path d="M -600 746 L 420 676 M 1180 676 L 2200 746" stroke="#b6b6b6" stroke-width="0.85" />
+        <!-- 放射状主道路（四通八达，向画外延伸） -->
+        <line x1="650" y1="680" x2="-40" y2="960" stroke="#949494" stroke-width="1.05" />
+        <line x1="726" y1="688" x2="438" y2="960" stroke="#b8b8b8" stroke-width="0.85" />
+        <line x1="874" y1="688" x2="1162" y2="960" stroke="#b8b8b8" stroke-width="0.85" />
+        <line x1="950" y1="680" x2="1640" y2="960" stroke="#949494" stroke-width="1.05" />
+        <!-- 中央广场同心方砖/弧形透视线 -->
+        <ellipse cx="800" cy="686" rx="296" ry="26" stroke="#b4b4b4" stroke-width="0.85" stroke-dasharray="10 6" />
+        <ellipse cx="800" cy="692" rx="372" ry="38" stroke="#c8c8c8" stroke-width="0.75" />
+        <ellipse cx="800" cy="696" rx="465" ry="52" stroke="#dcdcdc" stroke-width="0.7" />
+        <!-- 广场斑驳地砖与透视格网（JS 生成，严格无裂缝） -->
+        <g id="plaza-grid"></g>
+      </g>
+
+      <!-- 3. 中景左侧：破败混杂街道（旅馆 + 围棋社 + 便利店 + 电线杆） -->
+      <g id="layer-buildings-left" fill="none" stroke="#363636" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 破败乡间旅馆（3层，外机、阳台护栏、微斜屋顶） -->
+        <g id="building-inn">
+          <path d="M 10 658 L 10 470 L 122 470 L 122 658" fill="#ffffff" stroke-width="1.35" />
+          <path d="M 4 470 L 128 470 L 122 456 L 14 456 Z" fill="#ffffff" stroke-width="1.2" />
+          <!-- 屋顶水箱支架 -->
+          <rect x="34" y="430" width="24" height="18" fill="#ffffff" stroke-width="1" />
+          <line x1="38" y1="448" x2="36" y2="456" stroke-width="1" />
+          <line x1="54" y1="448" x2="56" y2="456" stroke-width="1" />
+          <!-- 窗户与护栏 -->
+          <rect x="24" y="488" width="24" height="28" stroke-width="1.05" />
+          <line x1="36" y1="488" x2="36" y2="516" stroke-width="0.75" />
+          <line x1="24" y1="502" x2="48" y2="502" stroke-width="0.75" />
+          <rect x="64" y="488" width="24" height="28" stroke-width="1.05" />
+          <path d="M 64 516 L 88 492" stroke="#666" stroke-width="0.65" />
+          <!-- 空调外机线框 -->
+          <rect x="94" y="498" width="16" height="13" fill="#ffffff" stroke-width="0.9" />
+          <circle cx="101" cy="504.5" r="4" stroke-width="0.7" />
+          <!-- 二层阳台 -->
+          <rect x="18" y="544" width="90" height="24" fill="#ffffff" stroke-width="1.05" />
+          <path d="M 24 544 L 24 568 M 36 544 L 36 568 M 48 544 L 48 568 M 60 544 L 60 568 M 72 544 L 72 568 M 84 544 L 84 568 M 96 544 L 96 568" stroke-width="0.7" />
+          <rect x="24" y="528" width="22" height="16" stroke-width="0.95" />
+          <rect x="68" y="528" width="22" height="16" stroke-width="0.95" />
+          <!-- 竖向旧旅馆招牌 -->
+          <path d="M 122 496 L 136 496 M 122 544 L 136 544" stroke-width="0.9" />
+          <g transform="rotate(3 136 520)">
+            <rect x="128" y="486" width="18" height="72" fill="#ffffff" stroke-width="1.15" />
+            <text x="137" y="508" text-anchor="middle" font-size="11" fill="#3a3a3a" font-family="serif">旅</text>
+            <text x="137" y="534" text-anchor="middle" font-size="11" fill="#3a3a3a" font-family="serif">馆</text>
+          </g>
+          <!-- 墙体细微阴影与藤蔓 -->
+          <path d="M 10 594 L 36 594 L 36 658" stroke-width="0.85" />
+          <path d="M 16 658 Q 22 612 18 588 Q 30 572 24 550" stroke="#555" stroke-width="0.8" />
+        </g>
+
+        <!-- 围棋社（低矮老式门头、木格窗、小棋盘招牌） -->
+        <g id="building-go-club">
+          <path d="M 122 660 L 122 574 L 238 574 L 238 660" fill="#ffffff" stroke-width="1.35" />
+          <!-- 坡顶檐口 -->
+          <path d="M 114 574 L 246 574 L 238 552 L 122 552 Z" fill="#ffffff" stroke-width="1.25" />
+          <path d="M 134 552 L 128 574 M 152 552 L 148 574 M 170 552 L 168 574 M 188 552 L 188 574 M 206 552 L 208 574 M 224 552 L 228 574" stroke="#686868" stroke-width="0.7" />
+          <!-- 门头招牌 -->
+          <rect x="134" y="582" width="90" height="22" fill="#ffffff" stroke-width="1.1" />
+          <text x="179" y="597.5" text-anchor="middle" font-size="11" letter-spacing="4" fill="#323232" font-family="serif">围棋社</text>
+          <!-- 木格窗与门 -->
+          <rect x="134" y="614" width="38" height="32" stroke-width="1" />
+          <path d="M 143 614 L 143 646 M 153 614 L 153 646 M 163 614 L 163 646 M 134 624 L 172 624 M 134 635 L 172 635" stroke="#686868" stroke-width="0.65" />
+          <rect x="186" y="614" width="36" height="46" stroke-width="1.05" />
+          <line x1="204" y1="614" x2="204" y2="660" stroke-width="0.85" />
+          <!-- 棋盘小挂牌 -->
+          <rect x="238" y="588" width="20" height="20" fill="#ffffff" stroke-width="1" />
+          <path d="M 244 588 L 244 608 M 251 588 L 251 608 M 238 594 L 258 594 M 238 601 L 258 601" stroke-width="0.65" />
+          <circle cx="244" cy="594" r="1.4" fill="#2c2c2c" />
+          <circle cx="251" cy="601" r="1.4" fill="#ffffff" stroke="#2c2c2c" stroke-width="0.8" />
+        </g>
+
+        <!-- 便利店（原著第21章：招牌塌了一半，门口玻璃完全破碎） -->
+        <g id="building-convenience">
+          <path d="M 238 662 L 238 564 L 404 564 L 404 662" fill="#ffffff" stroke-width="1.45" />
+          <!-- 侧面透视厚度 -->
+          <path d="M 404 564 L 430 578 L 430 656 L 404 662" fill="#ffffff" stroke-width="1.15" />
+          <path d="M 404 564 L 430 578" fill="none" stroke-width="1" />
+          <!-- 塌了一半的倾斜招牌 -->
+          <g transform="rotate(8.5 248 568)">
+            <rect x="234" y="544" width="166" height="24" fill="#ffffff" stroke-width="1.35" />
+            <line x1="234" y1="552" x2="400" y2="552" stroke-width="0.7" />
+            <line x1="234" y1="561" x2="400" y2="561" stroke-width="0.7" />
+            <text x="316" y="560" text-anchor="middle" font-size="11.5" letter-spacing="5" fill="#2c2c2c" font-family="serif">便 利 店</text>
+          </g>
+          <!-- 半塌脱落的支架线 -->
+          <line x1="392" y1="564" x2="390" y2="588" stroke="#444" stroke-width="0.9" stroke-dasharray="2 2" />
+          <!-- 半拉卷帘门 -->
+          <rect x="256" y="600" width="52" height="62" stroke-width="1.1" />
+          <path d="M 256 608 L 308 608 M 256 616 L 308 616 M 256 624 L 308 624 M 256 632 L 308 632" stroke="#666" stroke-width="0.7" />
+          <!-- 破损玻璃橱窗（放射碎裂线） -->
+          <rect x="322" y="600" width="68" height="44" stroke-width="1.1" />
+          <path d="M 322 644 L 340 622 L 352 630 L 368 606 L 382 618 L 390 600" stroke="#404040" stroke-width="0.8" />
+          <path d="M 340 622 L 332 600 M 368 606 L 356 644 M 352 630 L 366 644" stroke="#666" stroke-width="0.65" />
+          <!-- 墙角爬墙植物线描 -->
+          <path d="M 404 662 Q 412 634 402 618 Q 414 602 406 588" stroke="#525252" stroke-width="0.85" />
+          <path d="M 408 636 L 418 630 M 404 612 L 414 608 M 402 622 L 393 618" stroke="#525252" stroke-width="0.7" />
+        </g>
+
+        <!-- 废弃小轿车线稿（停在左街边） -->
+        <g id="abandoned-car" transform="translate(342, 646)" stroke="#484848" stroke-width="1.05" fill="#ffffff">
+          <path d="M 4 20 L 8 11 L 24 9 L 36 0 L 66 0 L 79 9 L 94 12 L 96 20 Z" />
+          <path d="M 30 9 L 39 2.5 L 62 2.5 L 72 9 Z" fill="#ffffff" stroke-width="0.8" />
+          <line x1="51" y1="2.5" x2="51" y2="9" stroke-width="0.75" />
+          <circle cx="23" cy="20" r="6.5" fill="#ffffff" />
+          <circle cx="23" cy="20" r="2.6" fill="none" stroke-width="0.75" />
+          <circle cx="75" cy="20" r="6.5" fill="#ffffff" />
+          <circle cx="75" cy="20" r="2.6" fill="none" stroke-width="0.75" />
+        </g>
+
+        <!-- 左侧电线杆与下垂电线 -->
+        <g stroke="#505050" stroke-width="1.05">
+          <line x1="418" y1="670" x2="418" y2="418" />
+          <line x1="398" y1="436" x2="438" y2="436" stroke-width="1.2" />
+          <line x1="404" y1="452" x2="432" y2="452" stroke-width="1" />
+          <!-- 下垂电线伸向远方 -->
+          <path d="M 400 436 Q 190 484 -40 448" stroke="#888888" stroke-width="0.65" />
+          <path d="M 436 436 Q 492 486 576 474" stroke="#a0a0a0" stroke-width="0.6" />
+          <path d="M 406 452 Q 200 502 -40 472" stroke="#a0a0a0" stroke-width="0.6" />
+        </g>
+      </g>
+
+      <!-- 4. 中景右侧：监狱高墙与瞭望塔 + 「天堂口」居民楼天台 + 学校教学楼 -->
+      <g id="layer-buildings-right" fill="none" stroke="#363636" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 监狱高墙与瞭望塔（原著第786章：监狱） -->
+        <g id="building-prison">
+          <path d="M 1054 662 L 1054 584 L 1196 584 L 1196 662" fill="#ffffff" stroke-width="1.25" />
+          <!-- 混凝土分段竖缝 -->
+          <path d="M 1082 584 L 1082 662 M 1110 584 L 1110 662 M 1138 584 L 1138 662 M 1166 584 L 1166 662" stroke="#9a9a9a" stroke-width="0.7" />
+          <!-- 瞭望塔 -->
+          <path d="M 1106 584 L 1112 522 L 1144 522 L 1150 584" fill="#ffffff" stroke-width="1.2" />
+          <rect x="1104" y="492" width="48" height="30" fill="#ffffff" stroke-width="1.25" />
+          <path d="M 1098 492 L 1158 492 L 1150 478 L 1106 478 Z" fill="#ffffff" stroke-width="1.2" />
+          <!-- 栏窗 -->
+          <rect x="1112" y="500" width="32" height="14" stroke-width="0.85" />
+          <path d="M 1120 500 L 1120 514 M 1128 500 L 1128 514 M 1136 500 L 1136 514" stroke-width="0.65" />
+          <!-- 铁丝网螺旋线（JS 细化） -->
+          <g id="prison-wire" stroke="#4a4a4a" stroke-width="0.75"></g>
+        </g>
+
+        <!-- 居民楼 / 「天堂口」天台（原著第992章：站在天台俯瞰城市） -->
+        <g id="building-tiantangkou">
+          <path d="M 1196 662 L 1196 420 L 1368 420 L 1368 662" fill="#ffffff" stroke-width="1.45" />
+          <!-- 左侧透视面 -->
+          <path d="M 1196 420 L 1172 436 L 1172 656 L 1196 662" fill="#ffffff" stroke-width="1.1" />
+          <!-- 天台护栏 -->
+          <path d="M 1196 406 L 1368 406 M 1196 420 L 1196 406 M 1368 420 L 1368 406" stroke-width="1.15" />
+          <path d="M 1212 406 L 1212 420 M 1228 406 L 1228 420 M 1244 406 L 1244 420 M 1260 406 L 1260 420 M 1276 406 L 1276 420 M 1292 406 L 1292 420 M 1308 406 L 1308 420 M 1324 406 L 1324 420 M 1340 406 L 1340 420 M 1356 406 L 1356 420" stroke="#555" stroke-width="0.75" />
+          <!-- 天台出口间与水塔 -->
+          <rect x="1220" y="380" width="44" height="40" fill="#ffffff" stroke-width="1.15" />
+          <rect x="1234" y="394" width="16" height="26" stroke-width="0.85" />
+          <rect x="1310" y="366" width="32" height="26" fill="#ffffff" stroke-width="1.1" />
+          <path d="M 1314 392 L 1310 420 M 1338 392 L 1342 420 M 1312 406 L 1340 406" stroke-width="0.9" />
+          <!-- 破损外墙线条与重复阳台（JS 填充） -->
+          <g id="apartment-balconies"></g>
+          <!-- 底层卷门与破败招牌 -->
+          <rect x="1216" y="618" width="46" height="44" stroke-width="1.05" />
+          <rect x="1294" y="618" width="52" height="44" stroke-width="1.05" />
+          <path d="M 1216 628 L 1262 628 M 1216 638 L 1262 638 M 1216 648 L 1262 648" stroke="#777" stroke-width="0.7" />
+        </g>
+
+        <!-- 学校教学楼（原著第786章：学校） -->
+        <g id="building-school">
+          <path d="M 1368 660 L 1368 532 L 1568 532 L 1568 660" fill="#ffffff" stroke-width="1.35" />
+          <path d="M 1362 532 L 1574 532 L 1568 520 L 1368 520 Z" fill="#ffffff" stroke-width="1.15" />
+          <!-- 屋顶旗杆（空杆，微风无旗） -->
+          <line x1="1468" y1="520" x2="1468" y2="466" stroke-width="1.1" />
+          <circle cx="1468" cy="464" r="2.2" fill="#ffffff" stroke-width="0.9" />
+          <!-- 教学楼入口雨棚 -->
+          <rect x="1442" y="616" width="52" height="44" fill="#ffffff" stroke-width="1.1" />
+          <path d="M 1434 616 L 1502 616 L 1498 606 L 1438 606 Z" fill="#ffffff" stroke-width="1" />
+          <line x1="1468" y1="616" x2="1468" y2="660" stroke-width="0.85" />
+          <!-- 规整多窗立面（JS 填充） -->
+          <g id="school-windows"></g>
+          <!-- 矮栅栏与锈蚀路灯 -->
+          <path d="M 1380 660 L 1380 670 M 1412 660 L 1412 670 M 1524 660 L 1524 670 M 1556 660 L 1556 670" stroke-width="0.9" />
+          <path d="M 1372 666 L 1442 666 M 1494 666 L 1568 666" stroke-width="0.85" />
+        </g>
+
+        <!-- 右侧路灯与破旧指示牌 -->
+        <g stroke="#505050" stroke-width="1.05">
+          <path d="M 1188 672 L 1188 492 Q 1188 478 1170 478 L 1160 478" />
+          <path d="M 1152 478 L 1168 478 L 1165 484 L 1155 484 Z" fill="#ffffff" stroke-width="0.9" />
+          <!-- 右下电线连接到写字楼方向 -->
+          <path d="M 1188 494 Q 1340 538 1620 486" stroke="#a8a8a8" stroke-width="0.6" />
+          <!-- 锈蚀倾斜路牌 -->
+          <line x1="1088" y1="678" x2="1088" y2="612" />
+          <polygon points="1074,606 1106,610 1102,626 1070,622" fill="#ffffff" stroke-width="1" />
+          <line x1="1078" y1="614" x2="1098" y2="616" stroke-width="0.7" stroke-dasharray="4 3" />
+        </g>
+      </g>
+
+      <!-- 5. 广场四周的枯树（原著第191章：钟声激荡时枯树颤抖） -->
+      <g id="layer-trees" fill="none" stroke="#2c2c2c" stroke-linecap="round" stroke-linejoin="round">
+        <g id="tree-left" class="dead-tree" data-pivot="474,672"></g>
+        <g id="tree-right" class="dead-tree" data-pivot="1130,668"></g>
+      </g>
+
+      <!-- 6. 声波扩散环容器（敲击巨钟时生成，纯黑白线条） -->
+      <g id="layer-shockwaves" fill="none"></g>
+
+      <!-- 7. 视觉绝对核心：道城正南广场 · 第八十七号本体巨钟与显示屏 -->
+      <g id="layer-monument" fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round">
+        <!-- 基座混凝土平台（无裂缝） -->
+        <g id="monument-plinth">
+          <rect x="526" y="676" width="548" height="14" fill="#ffffff" stroke-width="1.65" />
+          <rect x="546" y="662" width="508" height="14" fill="#ffffff" stroke-width="1.5" />
+          <line x1="560" y1="669" x2="1040" y2="669" stroke="#999999" stroke-width="0.7" stroke-dasharray="14 8" />
+          <!-- 柱脚锚固板 -->
+          <rect x="564" y="652" width="66" height="10" fill="#ffffff" stroke-width="1.5" />
+          <rect x="970" y="652" width="66" height="10" fill="#ffffff" stroke-width="1.5" />
+          <!-- 地脚螺栓 -->
+          <circle cx="574" cy="657" r="2" fill="#141414" />
+          <circle cx="620" cy="657" r="2" fill="#141414" />
+          <circle cx="980" cy="657" r="2" fill="#141414" />
+          <circle cx="1026" cy="657" r="2" fill="#141414" />
+        </g>
+
+        <!-- 左巨型金属柱（x=576..618） -->
+        <g id="pillar-left">
+          <rect x="576" y="150" width="42" height="502" fill="#ffffff" stroke-width="2" />
+          <rect x="606" y="150" width="12" height="502" fill="url(#hatch-45)" stroke="none" />
+          <line x1="585" y1="150" x2="585" y2="652" stroke-width="0.9" />
+          <line x1="606" y1="150" x2="606" y2="652" stroke-width="1" />
+          <!-- 柱身水平加劲肋（JS 生成）与斜撑 -->
+          <g id="pillar-left-details"></g>
+          <!-- 原著第907章：本体标记「87」刻在柱身铭牌上 -->
+          <g id="plate-87">
+            <rect x="579" y="544" width="36" height="28" fill="#ffffff" stroke="#141414" stroke-width="1.25" />
+            <text
+              x="597"
+              y="563.5"
+              text-anchor="middle"
+              font-size="14"
+              font-weight="700"
+              letter-spacing="1.5"
+              fill="#141414"
+              font-family="ui-monospace, Consolas, monospace"
+            >87</text>
+            <circle cx="583" cy="548" r="1" fill="#141414" />
+            <circle cx="611" cy="548" r="1" fill="#141414" />
+            <circle cx="583" cy="568" r="1" fill="#141414" />
+            <circle cx="611" cy="568" r="1" fill="#141414" />
+          </g>
+        </g>
+
+        <!-- 右巨型金属柱（x=982..1024） -->
+        <g id="pillar-right">
+          <rect x="982" y="150" width="42" height="502" fill="#ffffff" stroke-width="2" />
+          <rect x="982" y="150" width="12" height="502" fill="url(#hatch-45)" stroke="none" />
+          <line x1="994" y1="150" x2="994" y2="652" stroke-width="1" />
+          <line x1="1015" y1="150" x2="1015" y2="652" stroke-width="0.9" />
+          <g id="pillar-right-details"></g>
+        </g>
+
+        <!-- 顶部钢结构横梁桁架（悬挂巨钟） -->
+        <g id="gantry-beam">
+          <!-- 左右柱顶承重托座 -->
+          <polygon points="564,152 628,152 618,168 576,168" fill="#ffffff" stroke-width="1.6" />
+          <polygon points="972,152 1036,152 1024,168 982,168" fill="#ffffff" stroke-width="1.6" />
+          <!-- 三角斜撑 -->
+          <path d="M 618 202 L 664 166" stroke-width="1.5" />
+          <path d="M 618 214 L 678 166" stroke-width="1.1" />
+          <path d="M 982 202 L 936 166" stroke-width="1.5" />
+          <path d="M 982 214 L 922 166" stroke-width="1.1" />
+          <!-- 贯穿双柱的工字钢主梁 -->
+          <rect x="556" y="130" width="488" height="36" fill="#ffffff" stroke-width="2" />
+          <line x1="556" y1="138" x2="1044" y2="138" stroke-width="1.1" />
+          <line x1="556" y1="158" x2="1044" y2="158" stroke-width="1.1" />
+          <!-- 桁架腹杆（JS 生成） -->
+          <g id="gantry-truss" stroke="#222" stroke-width="1.1"></g>
+          <!-- 柱顶小避雷针与端帽 -->
+          <rect x="572" y="122" width="50" height="8" fill="#ffffff" stroke-width="1.5" />
+          <rect x="978" y="122" width="50" height="8" fill="#ffffff" stroke-width="1.5" />
+          <line x1="597" y1="122" x2="597" y2="96" stroke-width="1.2" />
+          <line x1="1003" y1="122" x2="1003" y2="96" stroke-width="1.2" />
+          <!-- 中央吊装鞍座 -->
+          <rect x="762" y="166" width="76" height="16" fill="#ffffff" stroke-width="1.75" />
+          <circle cx="774" cy="174" r="2.2" fill="#141414" />
+          <circle cx="826" cy="174" r="2.2" fill="#141414" />
+        </g>
+
+        <!-- 巨钟可交互摆动体（围绕枢轴 800, 178 摆动；与下方显示屏明确隔空不接触！） -->
+        <g id="bell-interactive" class="bell-hit" role="button" tabindex="0" aria-label="敲击巨钟，随机抽取回响">
+          <!-- 扩大无形点击热区，确保鼠标轻松点到巨钟 -->
+          <rect x="668" y="176" width="264" height="232" fill="transparent" stroke="none" />
+
+          <g id="bell-pivot">
+            <!-- 吊环与粗铁链 -->
+            <ellipse cx="800" cy="186" rx="11" ry="7" fill="#ffffff" stroke-width="2" />
+            <rect x="794" y="189" width="12" height="16" rx="5" fill="#ffffff" stroke-width="1.8" />
+
+            <!-- 蒲牢/龙钮钟钮（寺庙大铜钟典型双拱提钮） -->
+            <path
+              d="M 766 226 C 766 199 834 199 834 226"
+              fill="#ffffff"
+              stroke-width="2.1"
+            />
+            <path
+              d="M 777 226 C 777 209 823 209 823 226"
+              fill="#ffffff"
+              stroke-width="1.5"
+            />
+            <!-- 钟钮脊纹 -->
+            <path d="M 792 204 L 795 198 L 800 202 L 805 198 L 808 204" fill="#ffffff" stroke-width="1.3" />
+
+            <!-- 钟体内腔阴影（从底部露出，表现十多吨铜钟厚壁） -->
+            <ellipse cx="800" cy="382" rx="102" ry="15" fill="#ffffff" stroke="#141414" stroke-width="1.5" />
+            <ellipse cx="800" cy="382" rx="92" ry="11" fill="url(#hatch-dense)" stroke="#555555" stroke-width="0.9" />
+
+            <!-- 内部悬垂钟摆（独立滞后摆动，撞击钟壁发声 — 原著第343章） -->
+            <g id="clapper-pivot">
+              <line x1="800" y1="240" x2="800" y2="386" stroke="#141414" stroke-width="3.2" />
+              <ellipse cx="800" cy="389" rx="13" ry="10.5" fill="#ffffff" stroke="#141414" stroke-width="2.2" />
+              <circle cx="800" cy="390" r="4.5" fill="#141414" />
+            </g>
+
+            <!-- 寺庙大铜钟钟身主轮廓（莲瓣钟裙外张，纯白底双墨线） -->
+            <path
+              id="bell-body"
+              d="M 730 230
+                 C 752 222, 848 222, 870 230
+                 C 882 264, 886 308, 892 338
+                 C 896 356, 904 370, 910 381
+                 Q 896 393, 880 384
+                 Q 858 396, 836 385
+                 Q 818 396, 800 386
+                 Q 782 396, 764 385
+                 Q 742 396, 720 384
+                 Q 704 393, 690 381
+                 C 696 370, 704 356, 708 338
+                 C 714 308, 718 264, 730 230 Z"
+              fill="#ffffff"
+              stroke="#141414"
+              stroke-width="2.4"
+            />
+
+            <!-- 钟身内部结构线：右边缘竖向排线阴影 -->
+            <path
+              d="M 862 232 C 874 268, 878 312, 884 342 C 888 358, 895 370, 901 380"
+              stroke="#686868"
+              stroke-width="1"
+            />
+            <path
+              d="M 738 232 C 726 268, 722 312, 716 342 C 712 358, 705 370, 699 380"
+              stroke="#9a9a9a"
+              stroke-width="0.9"
+            />
+
+            <!-- 铜钟弦纹箍带 -->
+            <path d="M 727 248 Q 800 256 873 248" stroke-width="1.35" />
+            <path d="M 724 256 Q 800 264 876 256" stroke-width="1.05" />
+
+            <path d="M 716 298 Q 800 308 884 298" stroke-width="1.45" />
+            <path d="M 714 307 Q 800 317 886 307" stroke-width="1.1" />
+
+            <path d="M 708 348 Q 800 359 892 348" stroke-width="1.45" />
+            <path d="M 706 356 Q 800 367 894 356" stroke-width="1.05" />
+
+            <!-- 纵向合范线 / 分区棱线 -->
+            <line x1="800" y1="226" x2="800" y2="386" stroke="#888888" stroke-width="0.85" stroke-dasharray="16 5 6 5" />
+            <path d="M 756 255 Q 750 310 742 382" stroke="#555555" stroke-width="0.95" />
+            <path d="M 844 255 Q 850 310 858 382" stroke="#555555" stroke-width="0.95" />
+
+            <!-- 莲花撞击铭牌（撞钟点） -->
+            <circle cx="800" cy="332" r="14" fill="#ffffff" stroke="#141414" stroke-width="1.15" />
+            <circle cx="800" cy="332" r="9" fill="none" stroke="#555555" stroke-width="0.8" stroke-dasharray="2.5 2.5" />
+            <circle cx="800" cy="332" r="3" fill="#141414" />
+
+            <!-- 斑驳古铜锈蚀细裂纹（纯线描，无色块） -->
+            <path d="M 762 272 L 770 282 L 767 291" stroke="#6a6a6a" stroke-width="0.8" />
+            <path d="M 822 318 L 832 325 L 829 338 L 835 344" stroke="#6a6a6a" stroke-width="0.8" />
+            <path d="M 736 322 L 743 329" stroke="#7c7c7c" stroke-width="0.75" />
+            <path d="M 862 268 L 856 276 L 860 283" stroke="#7c7c7c" stroke-width="0.75" />
+
+            <!-- 乳钉排阵 + 细微排线（由 JS 绘制） -->
+            <g id="bell-details"></g>
+          </g>
+        </g>
+
+        <!-- ===== 关键原著细节：巨钟(底 y≈395) 与 显示屏(顶 y=432) 之间保持清晰悬空留白 ===== -->
+
+        <!-- 集装箱大小的大型电子显示屏（被两根巨型金属柱一左一右夹持固定） -->
+        <g id="screen-unit">
+          <!-- 左右柱夹持钢抱箍（明确展示固定关系） -->
+          <rect x="614" y="454" width="10" height="26" fill="#ffffff" stroke-width="1.5" />
+          <rect x="614" y="520" width="10" height="26" fill="#ffffff" stroke-width="1.5" />
+          <rect x="614" y="588" width="10" height="26" fill="#ffffff" stroke-width="1.5" />
+
+          <rect x="976" y="454" width="10" height="26" fill="#ffffff" stroke-width="1.5" />
+          <rect x="976" y="520" width="10" height="26" fill="#ffffff" stroke-width="1.5" />
+          <rect x="976" y="588" width="10" height="26" fill="#ffffff" stroke-width="1.5" />
+
+          <!-- 外壳（集装箱侧面比例，带边角锈迹缺口线描） -->
+          <g id="screen-shake-target">
+            <rect x="622" y="434" width="356" height="198" rx="2" fill="#ffffff" stroke="#141414" stroke-width="2.2" />
+            <!-- 外框生锈斑驳二重线与焊缝 -->
+            <rect x="629" y="441" width="342" height="184" fill="none" stroke="#484848" stroke-width="1" stroke-dasharray="28 4 12 3 40 5" />
+            <!-- 边缘防雨檐 -->
+            <path d="M 622 434 L 630 426 L 970 426 L 978 434" fill="#ffffff" stroke="#141414" stroke-width="1.45" />
+            <!-- 顶边生锈与破旧细节线 -->
+            <path d="M 660 434 L 660 441 M 720 434 L 720 441 M 800 434 L 800 441 M 880 434 L 880 441 M 940 434 L 940 441" stroke="#666" stroke-width="0.85" />
+            <!-- 锈蚀划痕与角铁 -->
+            <path d="M 622 452 L 640 434 M 960 434 L 978 452 M 622 614 L 640 632 M 960 632 L 978 614" stroke="#141414" stroke-width="1.1" />
+            <path d="M 624 468 L 636 474 M 975 568 L 964 574 M 704 632 L 710 622" stroke="#767676" stroke-width="0.85" />
+            <!-- 右侧底部外露电缆与接线盒（呼应显像管/老式电子设备） -->
+            <rect x="942" y="632" width="24" height="12" fill="#ffffff" stroke="#141414" stroke-width="1.2" />
+            <path d="M 954 644 Q 958 660 972 658 Q 982 657 982 642" stroke="#333333" stroke-width="1.25" />
+
+            <!-- 内嵌显示屏面板（纯白底 + 极淡老式点阵与扫描线） -->
+            <rect x="636" y="450" width="328" height="166" fill="#ffffff" stroke="#141414" stroke-width="1.65" />
+            <rect x="636" y="450" width="328" height="166" fill="url(#screen-grid)" stroke="none" clip-path="url(#screen-inner-clip)" />
+            <rect x="636" y="450" width="328" height="166" fill="url(#scanlines)" stroke="none" clip-path="url(#screen-inner-clip)" opacity="0.55" />
+            <!-- 屏幕一角老旧裂纹与划痕（极其克制，不影响阅读） -->
+            <path d="M 636 462 L 652 454 L 664 458" stroke="#c8c8c8" stroke-width="0.75" />
+            <path d="M 964 600 L 948 608 L 940 616" stroke="#c8c8c8" stroke-width="0.75" />
+
+            <!-- 动态回响文字渲染区（使用 foreignObject 以支持 crisp CJK 居中、多行刷新、动画与四字激荡遮挡） -->
+            <foreignObject x="638" y="452" width="324" height="162" clip-path="url(#screen-inner-clip)">
+              <div xmlns="http://www.w3.org/1999/xhtml" class="screen-display is-idle" id="screen-display">
+                <div class="screen-history" id="screen-history"></div>
+                <div class="screen-current" id="screen-current">
+                  <span class="echo-line" id="echo-line">我听到了「招灾」的回响</span>
+                </div>
+                <div class="screen-overlay-four" id="screen-overlay-four" aria-hidden="true">
+                  <span class="four-text" id="four-text">我看到了「生生不息」的激荡</span>
+                </div>
+              </div>
+            </foreignObject>
+          </g>
+        </g>
+
+        <!-- 柱间底部细微连接地梁（不遮挡道路） -->
+        <line x1="618" y1="646" x2="982" y2="646" stroke="#7a7a7a" stroke-width="1" stroke-dasharray="6 4" />
+        <text
+          x="800"
+          y="659"
+          text-anchor="middle"
+          font-size="8.5"
+          letter-spacing="4"
+          fill="#888888"
+          font-family="ui-monospace, Consolas, monospace"
+        >NO.087 · SOUTH PLAZA</text>
+      </g>
+    </svg>
+
+    <!-- 极简浮动 UI 层（纯白细线风格，不抢夺画面视觉重心） -->
+    <header class="hud-top-left">
+      <h1 class="site-title">道城</h1>
+      <p class="site-sub">十日终焉 · 正南广场 · 巨钟与显示屏</p>
+    </header>
+
+    <nav class="hud-top-right" aria-label="场景控制">
+      <button type="button" class="line-btn" id="btn-sound" aria-pressed="true" title="开关钟声音频">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M3 8h3l4-3.5v11L6 12H3z" />
+          <path class="sound-wave" d="M13 7.2a4 4 0 0 1 0 5.6M15.4 4.8a7.4 7.4 0 0 1 0 10.4" />
+        </svg>
+        <span id="sound-label">钟声 开</span>
+      </button>
+      <button type="button" class="line-btn" id="btn-codex" aria-expanded="false" aria-controls="codex-drawer">
+        <span>名录</span>
+        <span class="mono" id="codex-progress">0/51</span>
+      </button>
+    </nav>
+
+    <div class="hud-bottom">
+      <button type="button" class="strike-btn" id="btn-strike">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M10 3a4.5 4.5 0 0 0-4.5 4.5c0 4.5-2 6-2 6h13s-2-1.5-2-6A4.5 4.5 0 0 0 10 3z" />
+          <path d="M8.2 15.5a2 2 0 0 0 3.6 0" />
+        </svg>
+        <span>敲击巨钟</span>
+        <kbd>Space</kbd>
+      </button>
+      <p class="status-meta" id="status-meta">点击巨钟或按空格键 · 听闻五十一道回响</p>
+    </div>
+
+    <div class="hud-bottom-right" aria-live="polite">
+      <span class="tier-label" id="tier-label">静候</span>
+      <span class="tier-bars" id="tier-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </div>
+
+    <div class="hud-bottom-left">
+      <button type="button" class="leaders-btn" id="btn-leaders" title="一路滚落，穿过转场，抵达五大领袖人物卡片">
+        <span>终焉领袖录</span>
+        <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 3v13M5 11.5l5 5 5-5" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- ========== 转场 · 第一段滚动行为：一响入城 → 钟声未歇（钟震页） ========== -->
+  <section class="passage" id="passage" aria-hidden="true">
+    <div class="passage-pin" id="passage-pin">
+      <svg class="passage-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="pg-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#dcdcdc" stroke-width="0.7" />
+          </pattern>
+        </defs>
+
+        <!-- 钟震声波环容器：每次钟震时由 JS 生成（与首屏敲钟共用 .shockwave 同一套动画参数） -->
+        <g id="pg-live-rings" fill="none"></g>
+
+        <!-- 中央垂线：自上而下延伸，托住巨钟 -->
+        <line id="pg-spine" x1="800" y1="0" x2="800" y2="0" stroke="#141414" stroke-width="1.2" />
+
+        <!-- 悬挂巨钟缩略线稿（围绕吊点 (800, 308) 摆动，与首屏铜钟同源） -->
+        <g id="pg-bell-group" opacity="0">
+          <g id="pg-bell-swing" transform="rotate(0 800 308)">
+            <g transform="translate(0 130)">
+              <!-- 吊环 -->
+              <ellipse cx="800" cy="186" rx="11" ry="7" fill="#ffffff" stroke="#141414" stroke-width="2" />
+              <rect x="794" y="189" width="12" height="16" rx="5" fill="#ffffff" stroke="#141414" stroke-width="1.6" />
+              <!-- 钟钮 -->
+              <path d="M 766 226 C 766 199 834 199 834 226" fill="#ffffff" stroke="#141414" stroke-width="2" />
+              <path d="M 777 226 C 777 209 823 209 823 226" fill="#ffffff" stroke="#141414" stroke-width="1.4" />
+              <path d="M 792 204 L 795 198 L 800 202 L 805 198 L 808 204" fill="#ffffff" stroke="#141414" stroke-width="1.2" />
+              <!-- 钟口内腔 -->
+              <ellipse cx="800" cy="382" rx="102" ry="15" fill="#ffffff" stroke="#141414" stroke-width="1.4" />
+              <ellipse cx="800" cy="382" rx="92" ry="11" fill="url(#pg-hatch)" stroke="none" />
+              <!-- 钟槌 -->
+              <line x1="800" y1="240" x2="800" y2="386" stroke="#141414" stroke-width="3" />
+              <ellipse cx="800" cy="389" rx="13" ry="10.5" fill="#ffffff" stroke="#141414" stroke-width="2" />
+              <circle cx="800" cy="390" r="4.5" fill="#141414" />
+              <!-- 钟身主轮廓 -->
+              <path
+                d="M 730 230
+                   C 752 222, 848 222, 870 230
+                   C 882 264, 886 308, 892 338
+                   C 896 356, 904 370, 910 381
+                   Q 896 393, 880 384
+                   Q 858 396, 836 385
+                   Q 818 396, 800 386
+                   Q 782 396, 764 385
+                   Q 742 396, 720 384
+                   Q 704 393, 690 381
+                   C 696 370, 704 356, 708 338
+                   C 714 308, 718 264, 730 230 Z"
+                fill="#ffffff"
+                stroke="#141414"
+                stroke-width="2.2"
+              />
+              <!-- 弦纹箍带 -->
+              <path d="M 727 248 Q 800 256 873 248" fill="none" stroke="#141414" stroke-width="1.25" />
+              <path d="M 724 256 Q 800 264 876 256" fill="none" stroke="#141414" stroke-width="0.95" />
+              <path d="M 716 298 Q 800 308 884 298" fill="none" stroke="#141414" stroke-width="1.25" />
+              <path d="M 708 348 Q 800 359 892 348" fill="none" stroke="#141414" stroke-width="1.25" />
+              <!-- 纵向合范线 -->
+              <line x1="800" y1="226" x2="800" y2="386" stroke="#888888" stroke-width="0.8" stroke-dasharray="16 5 6 5" />
+              <!-- 撞钟铭牌 -->
+              <circle cx="800" cy="332" r="14" fill="#ffffff" stroke="#141414" stroke-width="1.1" />
+              <circle cx="800" cy="332" r="9" fill="none" stroke="#555555" stroke-width="0.75" stroke-dasharray="2.5 2.5" />
+              <circle cx="800" cy="332" r="3" fill="#141414" />
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- 钟震页字幕 -->
+      <p class="pg-caption" id="pg-cap-a">一响入城</p>
+      <p class="pg-caption" id="pg-cap-b">钟声未歇 · 回响不息</p>
+    </div>
+  </section>
+
+  <!-- ========== 转场 · 第二段滚动行为：五人落笔 → 终焉之地五大领袖（标题页，与钟震页等长） ========== -->
+  <section class="passage passage-title" id="passage-title" aria-hidden="true">
+    <div class="passage-pin" id="passage-title-pin">
+      <!-- 终章标题（随滚动落定） -->
+      <div class="pg-title-row" id="pg-title-row">
+        <span class="pg-rule" id="pg-rule-l"></span>
+        <h2 class="pg-title" id="pg-title">终焉之地 · 五大领袖</h2>
+        <span class="pg-rule" id="pg-rule-r"></span>
+      </div>
+
+      <!-- 五人五道竖线（HTML 排版，窄屏同样完整可见） -->
+      <div class="pg-columns" id="pg-columns">
+        <div class="pg-col">
+          <span class="pg-col-num">01</span>
+          <i class="pg-col-line"></i>
+          <span class="pg-col-name">楚天秋</span>
+        </div>
+        <div class="pg-col">
+          <span class="pg-col-num">02</span>
+          <i class="pg-col-line"></i>
+          <span class="pg-col-name">齐夏</span>
+        </div>
+        <div class="pg-col">
+          <span class="pg-col-num">03</span>
+          <i class="pg-col-line"></i>
+          <span class="pg-col-name">文巧云</span>
+        </div>
+        <div class="pg-col">
+          <span class="pg-col-num">04</span>
+          <i class="pg-col-line"></i>
+          <span class="pg-col-name">燕知春</span>
+        </div>
+        <div class="pg-col">
+          <span class="pg-col-num">05</span>
+          <i class="pg-col-line"></i>
+          <span class="pg-col-name">钱五</span>
+        </div>
+      </div>
+
+      <!-- 标题页字幕 -->
+      <p class="pg-caption" id="pg-cap-c">五人 · 五道</p>
+      <p class="pg-caption" id="pg-cap-d">继续向下 · 阅其生平</p>
+    </div>
+  </section>
+
+  <!-- ========== 第二级界面：终焉之地五大领袖 · 五张人物卡片横向排布 ========== -->
+  <section class="leaders" id="leaders" aria-labelledby="leaders-title">
+    <header class="leaders-head">
+      <p class="leaders-kicker">
+        <span class="mono">SECTION 02</span>
+        <span class="mono">FIVE FIGURES</span>
+      </p>
+      <h2 class="leaders-title" id="leaders-title">终焉之地五大领袖</h2>
+      <p class="leaders-note">翻转卡牌 · 点击锁定 · 再单击取消锁定</p>
+    </header>
+
+    <div class="deck">
+      <!-- 1. 楚天秋 -->
+      <div class="scene" id="leader-1" tabindex="0" aria-label="楚天秋人物卡片" aria-pressed="false">
+        <div class="card-flip">
+          <section class="face front">
+            <div class="front-top">
+              <span>NO. 01</span>
+              <span>良人王</span>
+            </div>
+            <div class="front-center">
+              <h2 class="front-name">楚天秋</h2>
+              <p class="front-sub">天堂口首领 · 回响「癫人」</p>
+              <p class="front-quote">“我要成神。”——第473章</p>
+            </div>
+            <div class="front-bottom">
+              <span>执念：文巧云 · 成神</span>
+              <span class="hint">移入翻转 / 点击常驻 ↻</span>
+            </div>
+          </section>
+
+          <section class="face back">
+            <header class="back-header">
+              <div>
+                <h2>楚天秋 · 点名册</h2>
+                <span>良人王 / 楚哥 / "癫人"</span>
+              </div>
+              <span class="pin-badge">已锁定</span>
+            </header>
+            <div class="box">
+              <div class="box-title">旧世履历</div>
+              <div class="kv">
+                <div><strong>年龄/身份：</strong>28岁，行善二十八年，查出脑瘤（第573章）</div>
+                <div><strong>所属：</strong>「天堂口」首领（据点在学校，约二十人）</div>
+                <div><strong>终局：</strong>绝症转移，新世界携「生生不息」守望齐夏</div>
+              </div>
+            </div>
+            <div class="box">
+              <div class="box-title">回响与主旨</div>
+              <ul class="back-list">
+                <li><strong>「癫人」：</strong>见证终焉则触发；吞食眼球获取回响，唯一带理智者，终焉美食家。</li>
+                <li><strong>良人？：</strong>“我爱上的人在这里变成了怪物，我的「善」在这里一文不值！”</li>
+                <li><strong>诀别与软肋：</strong>“巧云，你解脱了……你一直都是我心中最耀眼的太阳。”（第576章）</li>
+              </ul>
+            </div>
+            <div class="box">
+              <div class="box-title">神性？！！</div>
+              <div class="arc-line">
+                <span class="arc-node">行善者</span><span>→</span>
+                <span class="arc-node">良人</span><span>→</span>
+                <span class="arc-node dark">癫人/伪神</span><span>→</span>
+                <span class="arc-node">守望者</span>
+              </div>
+            </div>
+            <div class="lyric-wrap" data-lyric="谁说污泥满身的不算英雄">
+              <p class="lyric">谁说污泥满身的不算英雄</p>
+            </div>
+            <footer class="back-footer">
+              <a class="footer-link" href="figure/CTQ.html">
+                关系：文巧云 · 齐夏 · 陈俊南 · 乔家劲 · 云瑶（相关章节：66/473/573/576/1078/1358）↗
+              </a>
+            </footer>
+          </section>
+        </div>
+      </div>
+
+      <!-- 2. 齐夏 -->
+      <div class="scene" id="leader-2" tabindex="0" aria-label="齐夏人物卡片" aria-pressed="false">
+        <div class="card-flip">
+          <section class="face front">
+            <div class="front-top">
+              <span>NO. 02</span>
+              <span>白羊 / 骗子</span>
+            </div>
+            <div class="front-center">
+              <h2 class="front-name">齐夏</h2>
+              <p class="front-sub">棋手 · 激荡「生生不息」</p>
+              <p class="front-quote">“我叫齐夏，是个骗子，我说的话你只能信一半。”——第651章</p>
+            </div>
+            <div class="front-bottom">
+              <span>执念：余念安 · 带众人逃出</span>
+              <span class="hint">移入翻转 / 点击常驻 ↻</span>
+            </div>
+          </section>
+
+          <section class="face back">
+            <header class="back-header">
+              <div>
+                <h2>齐夏 · 供述书</h2>
+                <span>骗人仔 / 羊哥 / 白羊</span>
+              </div>
+              <span class="pin-badge">已锁定</span>
+            </header>
+            <div class="box">
+              <div class="box-title">谎言尽头</div>
+              <div class="kv">
+                <div><strong>出身：</strong>山东人，职业骗子（涉案二百万），约二十六七岁</div>
+                <div><strong>真相：</strong>一位疯癫的？心理学博士</div>
+                <div><strong>历程：</strong>参与者 → 生肖「白羊」 → 极道暗中布局者</div>
+                <div><strong>终局：</strong>信念燃尽后沉睡；新世界十天未现身（第1358章）</div>
+              </div>
+            </div>
+            <div class="box">
+              <div class="box-title">激荡与主旨</div>
+              <ul class="back-list">
+                <li><strong>「生生不息」「灵闻」：</strong>以信念/潜意识创造与复活；旧回响为「灵闻」（巨钟组成者之一）。</li>
+                <li><strong>重诺：</strong>“带所有人逃出去……因果就结束了。”（第1350章）</li>
+                <li><strong>自我道别：</strong>老齐夏转移绝症、创造新齐夏并道别“齐夏，晚安。”（第1351章）</li>
+              </ul>
+            </div>
+            <div class="box">
+              <div class="box-title">谎言成真</div>
+              <div class="arc-line">
+                <span class="arc-node">骗子</span><span>→</span>
+                <span class="arc-node">领袖/白羊</span><span>→</span>
+                <span class="arc-node dark">“神”</span><span>→</span>
+                <span class="arc-node">归还人性</span>
+              </div>
+            </div>
+            <div class="lyric-wrap" data-lyric="劳燕分飞，寂寥的夜里泪两行">
+              <p class="lyric">劳燕分飞，寂寥的夜里泪两行</p>
+            </div>
+            <footer class="back-footer">
+              <a class="footer-link" href="https://ranikun07.cn" target="_blank" rel="noopener noreferrer">
+                关系：余念安 · 乔家劲 · 陈俊南 · 楚天秋 · 燕知春（相关章节：8/229/563/844/1350/1358）↗
+              </a>
+            </footer>
+          </section>
+        </div>
+      </div>
+
+      <!-- 3. 文巧云 -->
+      <div class="scene" id="leader-3" tabindex="0" aria-label="文巧云人物卡片" aria-pressed="false">
+        <div class="card-flip">
+          <section class="face front">
+            <div class="front-top">
+              <span>NO. 03</span>
+              <span>旧日智将</span>
+            </div>
+            <div class="front-center">
+              <h2 class="front-name">文巧云</h2>
+              <p class="front-sub">首领，秋的太阳 · 回响「储能」</p>
+              <p class="front-quote">“巧云，你一直都是我心中最耀眼的太阳。”——第576章</p>
+            </div>
+            <div class="front-bottom">
+              <span>执念：逃脱 · 小猪崽 · 破局</span>
+              <span class="hint">移入翻转 / 点击常驻 ↻</span>
+            </div>
+          </section>
+
+          <section class="face back">
+            <header class="back-header">
+              <div>
+                <h2>文巧云 · 残局</h2>
+                <span>巧云 / 智将 / "太阳"</span>
+              </div>
+              <span class="pin-badge">已锁定</span>
+            </header>
+            <div class="box">
+              <div class="box-title">残局归宿</div>
+              <div class="kv">
+                <div><strong>现实：</strong>送货员；与楚天秋有一"猪仔"（第473、576章）</div>
+                <div><strong>身份：</strong>旧日参与者首领 → 原住民 → 新生智将</div>
+                <div><strong>终局：</strong>以「储能」成为终局放大容器（第1305–1308章）</div>
+              </div>
+            </div>
+            <div class="box">
+              <div class="box-title">回响与主旨</div>
+              <ul class="back-list">
+                <li><strong>「储能」：</strong>全书唯一辅助型回响，可储存、放大能力与记忆。</li>
+                <li><strong>诀别：</strong>短暂清醒后与楚天秋告别，念叨“小猪崽”与“太阳”。</li>
+                <li><strong>新生：</strong>经「生生不息」重塑为无记忆的智者，助楚天秋破局（第781、999章）。</li>
+              </ul>
+            </div>
+            <div class="box">
+              <div class="box-title">良人？癫人</div>
+              <div class="arc-line">
+                <span class="arc-node">荣光首领</span><span>→</span>
+                <span class="arc-node dark">原住民</span><span>→</span>
+                <span class="arc-node">诀别</span><span>→</span>
+                <span class="arc-node">新生智将</span>
+              </div>
+            </div>
+            <div class="lyric-wrap" data-lyric="数着一圈圈年轮，我认真，将心事都封存">
+              <p class="lyric">数着一圈圈年轮，我认真，将心事都封存</p>
+            </div>
+            <footer class="back-footer">
+              <a class="footer-link" href="https://ranikun07.cn" target="_blank" rel="noopener noreferrer">
+                关系：楚天秋 · 齐夏 · 地马 · 林檎 · 燕知春（相关章节：462/473/576/781/999/1305）↗
+              </a>
+            </footer>
+          </section>
+        </div>
+      </div>
+
+      <!-- 4. 燕知春 -->
+      <div class="scene" id="leader-4" tabindex="0" aria-label="燕知春人物卡片" aria-pressed="false">
+        <div class="card-flip">
+          <section class="face front">
+            <div class="front-top">
+              <span>NO. 04</span>
+              <span>极道王</span>
+            </div>
+            <div class="front-center">
+              <h2 class="front-name">燕知春</h2>
+              <p class="front-sub">「极道王」 · 回响「夺心魄」</p>
+              <p class="front-quote">“我叫燕知春。我即是「极道王」。”——第844、926章</p>
+            </div>
+            <div class="front-bottom">
+              <span>标志：“YNA”纹身 · 极道万岁</span>
+              <span class="hint">移入翻转 / 点击常驻 ↻</span>
+            </div>
+          </section>
+
+          <section class="face back">
+            <header class="back-header">
+              <div>
+                <h2>燕知春 · 极道纪</h2>
+                <span>极道王</span>
+              </div>
+              <span class="pin-badge">已锁定</span>
+            </header>
+            <div class="box">
+              <div class="box-title">象牙塔外</div>
+              <div class="kv">
+                <div><strong>现实：</strong>英语专业大学生；手指纹有“YNA”（第541–542章）</div>
+                <div><strong>所属：</strong>「极道王」，曾经白羊生生不息改造，后随齐夏执行五年布局</div>
+                <div><strong>终局：</strong>注入「储能」发动“天级时刻”影响整列列车</div>
+              </div>
+            </div>
+            <div class="box">
+              <div class="box-title">回响与主旨</div>
+              <ul class="back-list">
+                <li><strong>「夺心魄」：</strong>牵引他人动作；终焉万千回响，她凭声「夺心魄」。</li>
+                <li><strong>目标感：</strong>“我不害怕危险和困难，唯独害怕失去目标。”（第926章）</li>
+                <li><strong>破局：</strong>“那些「参与者」……！”天狗咽了下口水，“他们聚集了一大批人，正要摧毁显示屏和巨钟！”（第1111章）</li>
+              </ul>
+            </div>
+            <div class="box">
+              <div class="box-title">极道万岁！</div>
+              <div class="arc-line">
+                <span class="arc-node">孤立学生</span><span>→</span>
+                <span class="arc-node">白羊棋子</span><span>→</span>
+                <span class="arc-node dark">极道王</span><span>→</span>
+                <span class="arc-node">破局者</span>
+              </div>
+            </div>
+            <div class="lyric-wrap" data-lyric="昨日总是千千阙歌，飘于远方我路上">
+              <p class="lyric">昨日总是千千阙歌，飘于远方我路上</p>
+            </div>
+            <footer class="back-footer">
+              <a class="footer-link" href="https://ranikun07.cn" target="_blank" rel="noopener noreferrer">
+                关系：齐夏（白羊）· 江若雪 · 林檎 · 楚天秋 · 天狗（相关章节：328/542/844/926/1129/1306）↗
+              </a>
+            </footer>
+          </section>
+        </div>
+      </div>
+
+      <!-- 5. 钱五 -->
+      <div class="scene" id="leader-5" tabindex="0" aria-label="钱五人物卡片" aria-pressed="false">
+        <div class="card-flip">
+          <section class="face front">
+            <div class="front-top">
+              <span>NO. 05</span>
+              <span>猫首领</span>
+            </div>
+            <div class="front-center">
+              <h2 class="front-name">钱五</h2>
+              <p class="front-sub">「猫」首领 · 回响「双生花」</p>
+              <p class="front-quote">“「双生花」，一花绽，双花放。一花枯，双花死。”——第414章</p>
+            </div>
+            <div class="front-bottom">
+              <span>标志：左脸疤痕 · 烟不离手</span>
+              <span class="hint">移入翻转 / 点击常驻 ↻</span>
+            </div>
+          </section>
+
+          <section class="face back">
+            <header class="back-header">
+              <div>
+                <h2>钱五 · 猫册</h2>
+                <span>五哥 / 钱老板 / 小钱豆</span>
+              </div>
+              <span class="pin-badge">已锁定</span>
+            </header>
+            <div class="box">
+              <div class="box-title">暗面真名</div>
+              <div class="kv">
+                <div><strong>出身：</strong>本名钱多多，罪人出身；唯一躲过三次洗牌者</div>
+                <div><strong>所属：</strong>「猫」创建者与首领；随「极道」登上列车</div>
+                <div><strong>终局：</strong>复活后力尽，新世界“看到了他所有的猫”</div>
+              </div>
+            </div>
+            <div class="box">
+              <div class="box-title">回响与主旨</div>
+              <ul class="back-list">
+                <li><strong>「双生花」：</strong>“天马，告诉我，我是不是听错了？”钱五缓缓向前走了一步，“你应该知道我若发了疯，足够让你们俩其中一个留在这。”（第290章）</li>
+                <li><strong>恩怨与救赎：</strong>以改写记忆换兄弟救赎，“只记恩怨”。</li>
+                <li><strong>野猫独白：</strong>“我要清醒地带着一群野猫前往终点。”（第1232章）</li>
+              </ul>
+            </div>
+            <div class="box">
+              <div class="box-title">喵喵喵</div>
+              <div class="arc-line">
+                <span class="arc-node">佣兵首领</span><span>→</span>
+                <span class="arc-node">换命赌徒</span><span>→</span>
+                <span class="arc-node dark">领头羊</span><span>→</span>
+                <span class="arc-node">生还者</span>
+              </div>
+            </div>
+            <div class="lyric-wrap" data-lyric="举头问苍天，何时得以赴黄泉">
+              <p class="lyric">举头问苍天，何时得以赴黄泉</p>
+            </div>
+            <footer class="back-footer">
+              <a class="footer-link" href="https://ranikun07.cn" target="_blank" rel="noopener noreferrer">
+                关系：陈俊南 · 李尚武 · 周末 · 罗十一 · 齐夏（相关章节：290/338/414/535/974/1232）↗
+              </a>
+            </footer>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <footer class="leaders-foot">
+      <span>道城 · 终焉之地 · 五大领袖</span>
+      <button type="button" class="back-top-btn" id="btn-back-top">回到广场 ↑</button>
+    </footer>
+  </section>
+
+  <!-- 可展开的「51回响名录」抽屉（纯白底细墨线） -->
+  <aside class="codex-drawer" id="codex-drawer" hidden aria-label="五十一种回响名录">
+    <div class="codex-head">
+      <div>
+        <h2>回响名录</h2>
+        <p class="codex-note">共 51 种 · 点击词条可直接试敲并听闻对应钟声</p>
+      </div>
+      <button type="button" class="icon-close" id="btn-codex-close" aria-label="关闭名录">×</button>
+    </div>
+    <div class="codex-body" id="codex-body"></div>
+    <div class="codex-foot">
+      <span id="codex-stats">已听闻 0 / 51</span>
+      <button type="button" class="text-btn" id="btn-reset">清空记录</button>
+    </div>
+  </aside>
+  <div class="codex-backdrop" id="codex-backdrop" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
